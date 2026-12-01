@@ -7,17 +7,14 @@ Copy `.env.example` to `.env.local`. Never commit `.env.local`.
 | `NEXT_PUBLIC_SUPABASE_URL` | Yes | Browser/server | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes | Browser/server | Supabase publishable key |
 | `NEXT_PUBLIC_APP_URL` | Yes in production | Browser/server | Canonical app URL |
-| `GROQ_API_KEY` | One AI key | Server only | Primary AI provider |
-| `GROQ_MODEL` | No | Server only | Defaults to `llama-3.3-70b-versatile` |
-| `GEMINI_API_KEY` | One AI key | Server only | Fallback AI provider |
-| `GEMINI_MODEL` | No | Server only | Defaults to `gemini-2.5-flash` |
+| `MISTRAL_API_KEY` | Yes for AI features | Server only | Mistral API key |
+| `MISTRAL_MODEL` | No | Server only | Defaults to `mistral-small-latest` |
 | `JDOODLE_CLIENT_ID` | Yes for execution | Server only | JDoodle Compiler API client ID |
 | `JDOODLE_CLIENT_SECRET` | Yes for execution | Server only | JDoodle Compiler API secret |
 | `JDOODLE_REQUEST_TIMEOUT_MS` | No | Server only | RecallCode request timeout; defaults to `30000` |
 
-At least one AI key is necessary for tutor and automatic learning-pack features.
-When both keys are set, RecallCode always tries Groq first and calls Gemini only
-after a Groq error or invalid response.
+`MISTRAL_API_KEY` is required for tutor and automatic learning-pack features.
+All AI requests are sent to Mistral.
 
 Only variables prefixed with `NEXT_PUBLIC_` are included in browser bundles.
 Never add AI keys, JDoodle credentials, or a Supabase service-role key to a public

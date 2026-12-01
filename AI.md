@@ -2,14 +2,12 @@
 
 RecallCode uses direct HTTPS APIs—no OpenAI SDK and no AI framework.
 
-## Provider order
+## Provider
 
-1. Groq chat completions
-2. Gemini `generateContent` fallback
-
-The fallback runs when Groq is unconfigured, times out, returns a non-success
-status, returns empty content, or produces a learning pack that fails schema
-validation.
+RecallCode sends tutor and learning-pack requests to the Mistral chat
+completions API. Configure `MISTRAL_API_KEY`; `MISTRAL_MODEL` is optional and
+defaults to `mistral-small-latest`. Calls time out after 30 seconds. A failed
+Mistral request is reported to the user; no alternate provider is used.
 
 ## Learning-pack contract
 

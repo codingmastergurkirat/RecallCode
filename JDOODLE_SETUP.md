@@ -197,7 +197,7 @@ sending secrets inside programs or standard input.
 | Request rejected | Invalid language/version or malformed payload | Compare the mapping with the official language table |
 | Program timed out | Infinite loop, missing `stdin`, or expensive code | Supply input and simplify or correct the program |
 | RecallCode wait limit reached | Local timeout is shorter than the execution | Increase `JDOODLE_REQUEST_TIMEOUT_MS` within the allowed range |
-| Run works but Submit warns | Execution succeeded but AI generation failed | Check Groq/Gemini configuration separately |
+| Run works but Submit warns | Execution succeeded but AI generation failed | Check Mistral configuration separately |
 
 JDoodle documents timeout behavior and upstream error codes in
 [API timeout & errors](https://www.jdoodle.com/docs/compiler-apis/api-timeout-errors/).

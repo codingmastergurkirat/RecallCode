@@ -46,6 +46,6 @@ preview origins explicitly if authentication must work on preview deployments.
 
 Vercel calls JDoodle's public HTTPS REST API directly. Keep the JDoodle Client
 Secret out of browser variables and monitor daily execution credits in the
-JDoodle API dashboard. Set provider spend/rate limits for Groq and Gemini.
+JDoodle API dashboard. Set API spend and rate limits for Mistral.
 Monitor Vercel function logs and Supabase Auth/Postgres logs without logging
 credential-bearing JDoodle request bodies.
