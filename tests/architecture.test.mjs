@@ -113,6 +113,11 @@ test("hackathon email uses only Supabase Auth's built-in sender", async () => {
   assert.match(authForm, /email_address_not_authorized/);
 });
 
+test("the production build uses webpack for Vercel font compilation", async () => {
+  const packageJson = JSON.parse(await read("package.json"));
+  assert.equal(packageJson.scripts.build, "next build --webpack");
+});
+
 test("the visual system uses Inter across the product", async () => {
   const layout = await read("app/layout.tsx");
   const styles = await read("app/globals.css");
