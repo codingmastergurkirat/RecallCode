@@ -5,7 +5,7 @@ import type {
 } from "@/lib/execution";
 
 const JDOODLE_EXECUTE_URL = "https://api.jdoodle.com/v1/execute";
-const DEFAULT_REQUEST_TIMEOUT_MS = 30_000;
+const DEFAULT_REQUEST_TIMEOUT_MS = 120_000;
 
 interface JDoodleRuntime {
   language: string;

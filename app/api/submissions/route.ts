@@ -9,6 +9,8 @@ import {
 } from "@/services/jdoodle.service";
 import type { Json, SubmissionStatus } from "@/types/database";
 
+export const maxDuration = 180;
+
 const schema = z.object({
   questionId: z.string().uuid(),
   language: z.enum(["javascript", "typescript", "python", "java", "cpp"]),

@@ -68,6 +68,8 @@ test("JDoodle execution keeps credentials server-side and maps all workspace lan
   const execution = await read("lib/execution.ts");
   const environment = await read(".env.example");
   const setup = await read("JDOODLE_SETUP.md");
+  const executeRoute = await read("app/api/execute/route.ts");
+  const submissionRoute = await read("app/api/submissions/route.ts");
   assert.match(service, /https:\/\/api\.jdoodle\.com\/v1\/execute/);
   assert.match(service, /JDOODLE_CLIENT_ID/);
   assert.match(service, /JDOODLE_CLIENT_SECRET/);
@@ -81,7 +83,11 @@ test("JDoodle execution keeps credentials server-side and maps all workspace lan
   assert.match(execution, /export const supportedLanguages/);
   assert.match(environment, /JDOODLE_CLIENT_ID=/);
   assert.match(environment, /JDOODLE_CLIENT_SECRET=/);
-  assert.match(environment, /JDOODLE_REQUEST_TIMEOUT_MS=30000/);
+  assert.match(service, /DEFAULT_REQUEST_TIMEOUT_MS = 120_000/);
+  assert.match(environment, /JDOODLE_REQUEST_TIMEOUT_MS=120000/);
+  assert.match(setup, /defaults to 2 minutes/);
+  assert.match(executeRoute, /export const maxDuration = 180/);
+  assert.match(submissionRoute, /export const maxDuration = 180/);
   assert.match(setup, /Create JDoodle API credentials/);
   assert.match(setup, /Supported language mapping/);
   assert.match(setup, /Vercel deployment/);

@@ -34,12 +34,14 @@ Copy `.env.example` to `.env.local`, then set:
 ```env
 JDOODLE_CLIENT_ID=your-client-id
 JDOODLE_CLIENT_SECRET=your-client-secret
-JDOODLE_REQUEST_TIMEOUT_MS=30000
+JDOODLE_REQUEST_TIMEOUT_MS=120000
 ```
 
-`JDOODLE_REQUEST_TIMEOUT_MS` is optional. RecallCode defaults to 30 seconds and
+`JDOODLE_REQUEST_TIMEOUT_MS` is optional. RecallCode defaults to 2 minutes and
 accepts values from `5000` through `120000`. The setting limits how long the
 Next.js server waits; it does not change JDoodle's own language-specific limits.
+The execution and submission routes allow up to 180 seconds so the server has
+time to return the result and save the submission after a slow execution.
 
 Restart Next.js after changing the file:
 
@@ -164,7 +166,8 @@ source of truth for the subscribed plan.
 2. Go to **Settings -> Environment Variables**.
 3. Add `JDOODLE_CLIENT_ID` and `JDOODLE_CLIENT_SECRET` as encrypted server
    variables.
-4. Optionally add `JDOODLE_REQUEST_TIMEOUT_MS=30000`.
+4. Optionally add `JDOODLE_REQUEST_TIMEOUT_MS=120000` (2 minutes). If this
+   variable is already set to `30000`, replace it with `120000`.
 5. Apply the values to Production and to any Preview environment that should
    execute code.
 6. Redeploy the application.
@@ -196,6 +199,7 @@ sending secrets inside programs or standard input.
 | Could not reach JDoodle | DNS, outbound HTTPS, or provider outage | Test the direct request and check JDoodle status/support |
 | Request rejected | Invalid language/version or malformed payload | Compare the mapping with the official language table |
 | Program timed out | Infinite loop, missing `stdin`, or expensive code | Supply input and simplify or correct the program |
+| `JDoodle did not finish within 30000ms` | The deployed timeout is still set to 30 seconds | Set `JDOODLE_REQUEST_TIMEOUT_MS=120000` in the server environment and redeploy |
 | RecallCode wait limit reached | Local timeout is shorter than the execution | Increase `JDOODLE_REQUEST_TIMEOUT_MS` within the allowed range |
 | Run works but Submit warns | Execution succeeded but AI generation failed | Check Mistral configuration separately |
 

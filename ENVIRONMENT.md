@@ -11,7 +11,7 @@ Copy `.env.example` to `.env.local`. Never commit `.env.local`.
 | `MISTRAL_MODEL` | No | Server only | Defaults to `mistral-small-latest` |
 | `JDOODLE_CLIENT_ID` | Yes for execution | Server only | JDoodle Compiler API client ID |
 | `JDOODLE_CLIENT_SECRET` | Yes for execution | Server only | JDoodle Compiler API secret |
-| `JDOODLE_REQUEST_TIMEOUT_MS` | No | Server only | RecallCode request timeout; defaults to `30000` |
+| `JDOODLE_REQUEST_TIMEOUT_MS` | No | Server only | RecallCode request timeout; defaults to `120000` (2 minutes) |
 
 `MISTRAL_API_KEY` is required for tutor and automatic learning-pack features.
 All AI requests are sent to Mistral.
@@ -32,7 +32,7 @@ Use the credentials from the JDoodle API dashboard in local development:
 ```env
 JDOODLE_CLIENT_ID=your-client-id
 JDOODLE_CLIENT_SECRET=your-client-secret
-JDOODLE_REQUEST_TIMEOUT_MS=30000
+JDOODLE_REQUEST_TIMEOUT_MS=120000
 ```
 
 Production uses the same variable names as encrypted server-side deployment

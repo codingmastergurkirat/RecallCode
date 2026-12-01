@@ -6,6 +6,8 @@ import {
   JDoodleServiceError,
 } from "@/services/jdoodle.service";
 
+export const maxDuration = 180;
+
 const schema = z.object({
   language: z.enum(["javascript", "typescript", "python", "java", "cpp"]),
   code: z.string().min(1, "Write some code first.").max(50_000),
