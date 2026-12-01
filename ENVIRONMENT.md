@@ -13,7 +13,7 @@ Copy `.env.example` to `.env.local`. Never commit `.env.local`.
 | `JDOODLE_REQUEST_TIMEOUT_MS` | No | Server only | RecallCode request timeout; defaults to `120000` (2 minutes) |
 
 `GEMINI_API_KEY` is required for tutor and automatic learning-pack features.
-All AI requests are sent to Google Gemini using the fixed `gemini-2.5-flash`
+All AI requests are sent to Google Gemini using the fixed `gemini-4-hydrogen`
 model.
 
 Only variables prefixed with `NEXT_PUBLIC_` are included in browser bundles.

@@ -618,7 +618,7 @@ Data Visualization & Recharts 3 \\ \hline
 Application Database & Supabase PostgreSQL 15+ (Stored Procedures, Triggers, RLS) \\ \hline
 Authentication & Supabase Auth (\texttt{@supabase/ssr} with Cookie Handling) \\ \hline
 Cloud Compiler API & JDoodle REST Compiler API (Python3, Node.js, TS, Java, C++17) \\ \hline
-AI Provider & Google Gemini API (\texttt{gemini-2.5-flash}) \\ \hline
+AI Provider & Google Gemini API (\texttt{gemini-4-hydrogen}) \\ \hline
 Schema Validation & Zod 3.24 \\ \hline
 Development Environment & VS Code, Ubuntu Linux / Windows 11, Git \\ \hline
 \end{tabular}
@@ -718,7 +718,7 @@ The Ease Factor is updated using Equation~(1.3). If $q < 3$, the card fails: the
 The AI synthesis pipeline is implemented in \texttt{services/ai.service.ts}:
 \begin{enumerate}
   \item The server compiles the prompt including problem metadata, user source code, and execution output.
-  \item The request is dispatched to Google's Gemini API using \texttt{gemini-2.5-flash}, with JSON response mode for learning packs.
+  \item The request is dispatched to Google's Gemini API using \texttt{gemini-4-hydrogen}, with JSON response mode for learning packs.
   \item Gemini requests time out after 30 seconds; generated learning-pack data is validated against the Zod schema before persistence.
   \item The validated JSON payload is passed to PostgreSQL's \texttt{store\_learning\_pack} stored procedure.
 \end{enumerate}

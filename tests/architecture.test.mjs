@@ -35,7 +35,7 @@ test("all AI requests use Gemini without other AI provider configuration", async
   assert.match(service, /:generateContent/);
   assert.match(service, /GEMINI_API_KEY/);
   assert.match(service, /"x-goog-api-key"/);
-  assert.match(service, /gemini-2\.5-flash/);
+  assert.match(service, /gemini-4-hydrogen/);
   assert.match(service, /responseMimeType: "application\/json"/);
   assert.match(service, /provider: "gemini"/);
   assert.match(environment, /GEMINI_API_KEY=/);

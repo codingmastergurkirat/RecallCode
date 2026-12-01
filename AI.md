@@ -5,7 +5,7 @@ RecallCode uses direct HTTPS APIs—no OpenAI SDK and no AI framework.
 ## Provider
 
 RecallCode sends tutor and learning-pack requests to Google's Gemini
-`generateContent` API using the fixed `gemini-2.5-flash` model. Configure the
+`generateContent` API using the fixed `gemini-4-hydrogen` model. Configure the
 server-only `GEMINI_API_KEY`. Calls time out after 30 seconds. A failed Gemini
 request is reported to the user; no alternate provider is used.
 

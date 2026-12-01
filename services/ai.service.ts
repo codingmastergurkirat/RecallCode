@@ -34,7 +34,7 @@ export interface AIResult<T> {
   model: string;
 }
 
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-4-hydrogen";
 
 function parseJsonObject(text: string) {
   const cleaned = text
@@ -89,9 +89,9 @@ async function callGemini(
     typeof value.candidates[0].content === "object" &&
     "parts" in value.candidates[0].content &&
     Array.isArray(value.candidates[0].content.parts)
-      ? value.candidates[0].content.parts
+      ? (value.candidates[0].content.parts as unknown[])
           .filter(
-            (part): part is { text: string } =>
+            (part: unknown): part is { text: string } =>
               !!part &&
               typeof part === "object" &&
               "text" in part &&
