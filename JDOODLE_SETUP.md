@@ -201,7 +201,7 @@ sending secrets inside programs or standard input.
 | Program timed out | Infinite loop, missing `stdin`, or expensive code | Supply input and simplify or correct the program |
 | `JDoodle did not finish within 30000ms` | The deployed timeout is still set to 30 seconds | Set `JDOODLE_REQUEST_TIMEOUT_MS=120000` in the server environment and redeploy |
 | RecallCode wait limit reached | Local timeout is shorter than the execution | Increase `JDOODLE_REQUEST_TIMEOUT_MS` within the allowed range |
-| Run works but Submit warns | Execution succeeded but AI generation failed | Check Mistral configuration separately |
+| Run works but Submit warns | Execution succeeded but AI generation failed | Check `GEMINI_API_KEY` separately |
 
 JDoodle documents timeout behavior and upstream error codes in
 [API timeout & errors](https://www.jdoodle.com/docs/compiler-apis/api-timeout-errors/).

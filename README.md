@@ -15,7 +15,7 @@ NeetCode 150 seed contains metadata and source links only.
 - Official `@supabase/ssr` cookie-based session handling
 - Monaco Editor, Recharts, Lucide React
 - JDoodle Compiler REST API for code execution
-- Mistral AI for tutor and learning-pack generation
+- Google Gemini API for tutor and learning-pack generation
 - Vercel deployment target
 
 No Clerk, NextAuth, Auth.js, Firebase, Prisma, MongoDB, or OpenAI API is used.

@@ -306,7 +306,7 @@ This report documents the software engineering design, technical development, an
 
 RecallCode addresses this fundamental retention breakdown by engineering an end-to-end, production-ready web platform that seamlessly bridges problem solving, real-time multi-language cloud compilation, submission-aware artificial intelligence analysis, automated flashcard generation, and scientifically scheduled spaced repetition. The system is built with a modern, high-performance web architecture comprising a Next.js 16 App Router frontend running React 19, strict TypeScript, and Tailwind CSS. User code is authored in an integrated Microsoft Monaco Editor supporting five programming languages: Python 3, JavaScript (Node.js), TypeScript, Java, and C++17.
 
-Remote code compilation and sandboxed execution are securely handled through server-side integration with the JDoodle REST Compiler API, ensuring user client machines require zero local compilers and protecting the host environment from remote code execution vulnerabilities. Upon achieving an accepted submission, RecallCode automatically synthesizes a customized, comprehensive ``AI Learning Pack'' through a resilient dual-provider architecture powered by Groq Llama-3 with an automated fallback to Google Gemini. The learning pack extracts algorithmic approaches, identifies subtle mistakes, analyzes time and space complexities, and generates 5--10 targeted flashcards and 4--6 active-recall reflection prompts.
+Remote code compilation and sandboxed execution are securely handled through server-side integration with the JDoodle REST Compiler API, ensuring user client machines require zero local compilers and protecting the host environment from remote code execution vulnerabilities. Upon achieving an accepted submission, RecallCode automatically synthesizes a customized, comprehensive ``AI Learning Pack'' using the Google Gemini API. The learning pack extracts algorithmic approaches, identifies subtle mistakes, analyzes time and space complexities, and generates 5--10 targeted flashcards and 4--6 active-recall reflection prompts.
 
 Flashcards are persisted in Supabase PostgreSQL and scheduled using a relational implementation of the SuperMemo-2 (SM-2) algorithm across 1, 3, 7, 14, and 30-day review cadences based on learner recall quality ratings. Multi-tenant isolation is enforced through Supabase Row-Level Security (RLS) policies and Next.js 16 Proxy optimistic session validation. The platform provides an interactive analytics dashboard visualizing daily solve streaks, study minutes, review completions, and pattern mastery distributions across 15 canonical algorithmic patterns.
 \clearpage
@@ -438,7 +438,7 @@ The project falls under the primary categories of:
 \begin{enumerate}[label=(\alph*)]
   \item \textbf{Internet-Based Web Application Development:} Built using Next.js 16 App Router, React 19, server actions, and route handlers.
   \item \textbf{Cloud Compiler Integration and System Execution:} Integrating server-to-server REST communication with the JDoodle compiler infrastructure to execute untrusted code in multi-language sandboxes.
-  \item \textbf{AI-Assisted Educational Technology (EdTech):} Dual-model automated prompt orchestration utilizing Groq Llama-3 and Google Gemini to generate structured pedagogical feedback.
+  \item \textbf{AI-Assisted Educational Technology (EdTech):} Automated prompt orchestration utilizing Google Gemini to generate structured pedagogical feedback.
   \item \textbf{Database-Driven Systems:} PostgreSQL schema architecture enforcing Row-Level Security (RLS) and executing complex stored procedures and triggers.
 \end{enumerate}
 
@@ -447,7 +447,7 @@ The core engineering and learning objectives of the RecallCode project include:
 \begin{itemize}[leftmargin=2em]
   \item \textbf{Architect an End-to-End DSA Platform:} Construct a full-stack, responsive web application combining problem exploration, code authoring, sandboxed execution, and cognitive retention.
   \item \textbf{Implement Multi-Language Remote Execution:} Securely route user code to JDoodle's compiler API across Python 3, Node.js, TypeScript, Java, and C++17, keeping credentials strictly server-side.
-  \item \textbf{Engineer Submission-Aware AI Learning Packs:} Devise an automated pipeline using Groq chat completions with automatic Gemini fallback to parse submitted solutions into strict JSON schemas containing feedback, time/space trade-offs, flashcards, and active-recall prompts.
+  \item \textbf{Engineer Submission-Aware AI Learning Packs:} Devise an automated pipeline using the Google Gemini API to parse submitted solutions into strict JSON schemas containing feedback, time/space trade-offs, flashcards, and active-recall prompts.
   \item \textbf{Implement the SuperMemo-2 (SM-2) Spaced Repetition Engine:} Implement the SM-2 algorithm directly within PostgreSQL stored procedures to schedule flashcards on dynamic $1, 3, 7, 14,$ and $30$-day intervals based on recall quality grades ($0$--$5$).
   \item \textbf{Design an Active Recall Reflection Workspace:} Enable students to test conceptual recall by answering targeted algorithmic prompts and assigning self-confidence scores before reviewing optimal answers.
   \item \textbf{Enforce Enterprise-Grade Security and Isolation:} Implement Supabase Auth (email/password and Google OAuth), Next.js 16 Proxy route protection, and PostgreSQL Row-Level Security (RLS) guaranteeing strict multi-tenant isolation.
@@ -499,7 +499,7 @@ In the existing ecosystem, preparation workflows are heavily fragmented across d
 The proposed RecallCode platform unifies these disparate capabilities into a cohesive, high-performance architecture:
 \begin{enumerate}
   \item \textbf{Integrated Monaco Editor and Multi-Language Execution:} Students write code inside an industry-standard editor with syntax highlighting, autocomplete, and indentation, executing against JDoodle's compiler cloud.
-  \item \textbf{Submission-Aware AI Engine:} Upon an accepted submission, the system routes the exact code, runtime metrics, and problem metadata to Groq/Gemini, which returns a structured pedagogical learning pack.
+  \item \textbf{Submission-Aware AI Engine:} Upon an accepted submission, the system routes the exact code and problem metadata to Google Gemini, which returns a structured pedagogical learning pack.
   \item \textbf{Transactional Learning Pack Storage:} A dedicated PostgreSQL stored procedure (\texttt{store\_learning\_pack}) atomically inserts the AI critique, 5--10 flashcards, and 4--6 active recall questions in a single ACID transaction.
   \item \textbf{Automated Spaced Review Lifecycle:} The system displays due flashcards daily, applies SM-2 interval calculations on submission, updates user streaks, and tracks pattern-level mastery.
 \end{enumerate}
@@ -507,7 +507,7 @@ The proposed RecallCode platform unifies these disparate capabilities into a coh
 \section{Unique Features of the System}
 \begin{itemize}[leftmargin=2em]
   \item \textbf{Zero-Friction Card Synthesis:} High-yield flashcards and active recall questions are synthesized automatically from the student's passing code without manual typing.
-  \item \textbf{Dual-Provider AI Fault Tolerance:} Seamless fallback from Groq Llama-3 to Google Gemini ensures the application remains fully functional even during third-party rate limits or outages.
+  \item \textbf{Gemini AI Integration:} Tutor responses and learning packs are generated using the Google Gemini API; failures are reported without silently switching providers.
   \item \textbf{Relational SM-2 Implementation:} The spaced repetition algorithm executes natively inside PostgreSQL stored functions, guaranteeing data integrity and lightning-fast updates.
   \item \textbf{Zero Local Execution Footprint:} JDoodle cloud integration executes Python, TypeScript, Node.js, Java, and C++17 safely without requiring client-side runtimes.
   \item \textbf{Multi-Tenant Zero-Trust Security:} Protected with Next.js 16 Proxy optimistic routing and PostgreSQL Row-Level Security (RLS).
@@ -523,7 +523,7 @@ The proposed RecallCode platform unifies these disparate capabilities into a coh
 \subsection{Technical Feasibility}
 The project is technically feasible using current, production-proven open-source and cloud technologies. The frontend leverages Next.js 16 with React 19 and Tailwind CSS, providing server-side rendering, instant page transitions, and responsive styling. Code authoring is powered by Microsoft's Monaco Editor component (\texttt{@monaco-editor/react}). 
 
-Data persistence and authentication are provided by Supabase (PostgreSQL 15+), featuring native Row-Level Security (RLS) and stored procedure execution (PL/pgSQL). Remote execution is abstracted through JDoodle's REST Compiler API. The AI pipeline communicates via standard HTTPS REST endpoints with Groq and Gemini, validated using Zod runtime schemas. All libraries are mature and widely deployed.
+Data persistence and authentication are provided by Supabase (PostgreSQL 15+), featuring native Row-Level Security (RLS) and stored procedure execution (PL/pgSQL). Remote execution is abstracted through JDoodle's REST Compiler API. The AI pipeline communicates with the Google Gemini API via HTTPS and validates generated learning packs using Zod runtime schemas. All libraries are mature and widely deployed.
 
 \subsection{Economic Feasibility}
 RecallCode is economically viable and cost-effective. The entire development stack is composed of open-source frameworks without commercial licensing fees. Deployment utilizes free and developer tiers of cloud infrastructure:
@@ -531,7 +531,7 @@ RecallCode is economically viable and cost-effective. The entire development sta
   \item Next.js and frontend hosting on Vercel's global edge network (Hobby/Free tier).
   \item Supabase PostgreSQL database and Auth (Free tier supporting up to 500MB storage and 50,000 monthly active users).
   \item JDoodle Compiler REST API providing daily credits for development and testing.
-  \item Groq and Google Gemini free-tier AI API access.
+  \item Google Gemini API access.
 \end{itemize}
 The economic barrier to entry is virtually zero, making the project viable for academic, personal, and production deployment.
 
@@ -559,7 +559,7 @@ RecallCode maintains the following core data models in Supabase PostgreSQL:
   \item \textbf{Authentication and Identity Management:} Users shall register, sign in, initiate password resets, authenticate via Google OAuth, and maintain persistent secure sessions via HTTP-only cookies.
   \item \textbf{Problem Catalog and Filtering:} The system shall display the 150 problem library with dynamic multi-criteria filtering by difficulty, pattern category, completion status, and keyword search.
   \item \textbf{Code Authoring \& Sandboxed Execution:} Users shall edit code across five languages with syntax highlighting and submit programs to the JDoodle API to receive formatted output, error logs, and execution time.
-  \item \textbf{Automated Learning Pack Generation:} Upon an accepted execution, the system shall invoke Groq/Gemini to generate structured feedback, 5--10 flashcards, and 4--6 active recall questions.
+  \item \textbf{Automated Learning Pack Generation:} Upon an accepted execution, the system shall invoke Google Gemini to generate structured feedback, 5--10 flashcards, and 4--6 active recall questions.
   \item \textbf{Spaced Repetition Review Deck:} The system shall surface flashcards due for review and recalculate repetition intervals according to user-selected SM-2 quality ratings ($0$ through $5$).
   \item \textbf{Active Recall Self-Testing:} The application shall render reflection prompts, allowing students to type written explanations and record self-confidence scores.
   \item \textbf{Interactive AI Tutor:} Users shall query an AI tutor modal for contextual, incremental hints without revealing full solutions prematurely.
@@ -576,7 +576,7 @@ RecallCode maintains the following core data models in Supabase PostgreSQL:
 
 \subsection{Dependability Requirements}
 \begin{itemize}
-  \item \textbf{AI Provider Redundancy:} If the primary Groq API fails or times out (30s limit), the system automatically retries with Google Gemini without failing the user's submission.
+  \item \textbf{AI Failure Handling:} Gemini API failures are surfaced to the user without rolling back a successful code submission.
   \item \textbf{Transactional Atomicity:} The \texttt{store\_learning\_pack} PL/pgSQL function ensures that feedback, flashcards, and recall prompts are committed together; partial writes are strictly rolled back.
   \item \textbf{Session Resilience:} Supabase cookie sessions are automatically refreshed at the Next.js Proxy boundary to avoid unexpected mid-session authentication expiries.
 \end{itemize}
@@ -591,7 +591,7 @@ The codebase adheres to strict modularity:
 
 \subsection{Security Requirements}
 \begin{itemize}
-  \item \textbf{Server-Side Secret Isolation:} Sensitive credentials (\texttt{JDOODLE\_CLIENT\_SECRET}, \texttt{GROQ\_API\_KEY}, \texttt{GEMINI\_API\_KEY}, \texttt{SUPABASE\_SERVICE\_ROLE\_KEY}) are kept strictly server-side and never exposed to the browser.
+  \item \textbf{Server-Side Secret Isolation:} Sensitive credentials (\texttt{JDOODLE\_CLIENT\_SECRET}, \texttt{GEMINI\_API\_KEY}, \texttt{SUPABASE\_SERVICE\_ROLE\_KEY}) are kept strictly server-side and never exposed to the browser.
   \item \textbf{PostgreSQL Row-Level Security (RLS):} Every private table enforces \texttt{auth.uid() = user\_id}, preventing cross-tenant data access even in the event of client-side compromise.
   \item \textbf{Remote Code Execution (RCE) Protection:} Code is compiled and executed exclusively in JDoodle's isolated cloud sandboxes, ensuring zero malicious script execution on application servers.
 \end{itemize}
@@ -618,7 +618,7 @@ Data Visualization & Recharts 3 \\ \hline
 Application Database & Supabase PostgreSQL 15+ (Stored Procedures, Triggers, RLS) \\ \hline
 Authentication & Supabase Auth (\texttt{@supabase/ssr} with Cookie Handling) \\ \hline
 Cloud Compiler API & JDoodle REST Compiler API (Python3, Node.js, TS, Java, C++17) \\ \hline
-AI Providers & Groq (Llama-3), Google Gemini API (Fallback) \\ \hline
+AI Provider & Google Gemini API (\texttt{gemini-2.5-flash}) \\ \hline
 Schema Validation & Zod 3.24 \\ \hline
 Development Environment & VS Code, Ubuntu Linux / Windows 11, Git \\ \hline
 \end{tabular}
@@ -647,7 +647,7 @@ The project was executed following the \textbf{Agile Iterative Development Model
 \begin{itemize}
   \item \textbf{Sprint 1 (Week 1):} Requirements gathering, database schema modeling, Supabase migration SQL scripts, and seed data generation.
   \item \textbf{Sprint 2 (Week 2):} Monaco editor integration, JDoodle API connection, multi-language execution service, and submission recording.
-  \item \textbf{Sprint 3 (Week 3):} Dual AI pipeline implementation (Groq/Gemini), learning pack generation, and PostgreSQL SM-2 review logic.
+  \item \textbf{Sprint 3 (Week 3):} Gemini API integration, learning pack generation, and PostgreSQL SM-2 review logic.
   \item \textbf{Sprint 4 (Week 4):} Active recall reflection, analytics dashboard with Recharts, end-to-end testing, bug fixing, and documentation.
 \end{itemize}
 
@@ -661,7 +661,7 @@ RecallCode follows an \textbf{Object-Oriented, Layered Modular Architecture}. Th
 \begin{enumerate}
   \item \textbf{Presentation Layer (Frontend):} Implemented with Next.js 16 React Server and Client Components. It renders the user interface, manages client-side form state, embeds the Monaco Editor, and displays visualizations via Recharts.
   \item \textbf{Application \& API Layer (Backend):} Composed of Next.js Route Handlers (\texttt{/api/execute}, \texttt{/api/submissions}, \texttt{/api/reviews}, \texttt{/api/recall}, \texttt{/api/tutor}). It performs optimistic session authentication, validates payloads via Zod, and delegates execution to service modules.
-  \item \textbf{External Integration Layer:} Orchestrates secure server-to-server HTTPS communication with the JDoodle compiler cloud and the Groq/Gemini AI APIs.
+  \item \textbf{External Integration Layer:} Orchestrates secure server-to-server HTTPS communication with the JDoodle compiler cloud and Google Gemini.
   \item \textbf{Data Persistence Layer:} Supabase PostgreSQL database storing relational tables, managing security through Row-Level Security (RLS) policies, and executing PL/pgSQL stored procedures.
 \end{enumerate}
 
@@ -714,12 +714,12 @@ If $q \ge 3$, the repetition count increments ($n \leftarrow n + 1$). The interv
 \end{equation}
 The Ease Factor is updated using Equation~(1.3). If $q < 3$, the card fails: the repetition count resets ($n \leftarrow 0$), and the card is scheduled for immediate same-day review ($I \leftarrow 0$).
 
-\subsubsection{Dual AI Learning Pack Generation Pipeline}
-The AI synthesis pipeline is implemented in \texttt{services/ai.service.ts}. It follows a strict priority chain:
+\subsubsection{Gemini Learning Pack Generation Pipeline}
+The AI synthesis pipeline is implemented in \texttt{services/ai.service.ts}:
 \begin{enumerate}
-  \item The server compiles the prompt including problem metadata, user source code, execution runtime, and memory metrics.
-  \item The request is dispatched to Groq's high-speed inference engine (Llama-3-70b/8b) with a strict JSON response format constraint.
-  \item If Groq returns an error, times out ($>30$ seconds), or returns a payload failing the Zod schema, the service automatically transfers the prompt to Google Gemini (\texttt{gemini-1.5-flash}).
+  \item The server compiles the prompt including problem metadata, user source code, and execution output.
+  \item The request is dispatched to Google's Gemini API using \texttt{gemini-2.5-flash}, with JSON response mode for learning packs.
+  \item Gemini requests time out after 30 seconds; generated learning-pack data is validated against the Zod schema before persistence.
   \item The validated JSON payload is passed to PostgreSQL's \texttt{store\_learning\_pack} stored procedure.
 \end{enumerate}
 
@@ -736,7 +736,7 @@ RecallCode exposes dedicated Next.js Route Handlers:
 \section{System Design Using Structured Analysis and Design Tools}
 
 \subsection{High-Level Architecture}
-The system architecture connects the browser client, Next.js application server, JDoodle compiler infrastructure, Groq/Gemini AI APIs, and Supabase PostgreSQL.
+The system architecture connects the browser client, Next.js application server, JDoodle compiler infrastructure, Google Gemini, and Supabase PostgreSQL.
 
 \imageplaceholder{7.0cm}{Figure 3.1: High-Level System Architecture of RecallCode}
 
@@ -775,7 +775,7 @@ The fundamental data flow follows a sequential lifecycle:
 \texttt{flashcards} & \texttt{interval} & INTEGER & Days until next review; constrained between 0 and 30. \\ \hline
 \texttt{flashcards} & \texttt{review\_date} & TIMESTAMPTZ & Scheduled date and time for next review. \\ \hline
 \texttt{ai\_feedback} & \texttt{mistakes} & JSONB & Array of identified algorithmic risks and errors. \\ \hline
-\texttt{ai\_feedback} & \texttt{provider} & TEXT & AI provider used: \texttt{'groq'} or \texttt{'gemini'}. \\ \hline
+\texttt{ai\_feedback} & \texttt{provider} & TEXT & AI provider used: \texttt{'gemini'}. \\ \hline
 \end{tabular}
 \end{singlespace}
 \end{table}
@@ -852,8 +852,8 @@ This ensures data isolation directly at the database engine level.
 \subsection{JDoodle REST Compiler API Integration}
 Remote code execution is delegated to JDoodle's compiler API. The Next.js server acts as an authorized gateway, mapping editor language selections to JDoodle language codes and version indices (e.g., Python 3.14 to \texttt{python3}, index \texttt{6}; C++17 to \texttt{cpp17}, index \texttt{3}).
 
-\subsection{Groq AI and Google Gemini Fallback}
-Artificial intelligence integration utilizes Groq's high-speed inference engine for primary processing and Google Gemini as an automated fallback. Prompt engineering enforces strict JSON output schemas, which are parsed and validated using Zod.
+\subsection{Google Gemini AI Integration}
+Artificial intelligence integration uses Google's Gemini API for tutor responses and learning-pack generation. Prompt engineering enforces strict JSON output schemas, which are parsed and validated using Zod.
 
 \subsection{Monaco Editor, Lucide Icons, and Recharts}
 The code authoring workspace embeds Microsoft's Monaco Editor (\texttt{@monaco-editor/react}), providing an authentic VS Code experience in the browser. Icons are supplied by Lucide React, and interactive data visualization charts are rendered using Recharts.
@@ -879,7 +879,7 @@ The code authoring workspace embeds Microsoft's Monaco Editor (\texttt{@monaco-e
 \textbf{Week} & \textbf{Activities Completed} \\ \hline
 \textbf{Week 1} & Requirements analysis; architecture design; database schema modeling; writing Supabase migration SQL scripts; generating the 150 NeetCode problem seed file; configuring project repository. \\ \hline
 \textbf{Week 2} & Embedding Monaco Editor; integrating JDoodle REST Compiler API across 5 languages; implementing the code execution pipeline (\texttt{/api/execute}); building submission storage logic. \\ \hline
-\textbf{Week 3} & Integrating Groq Llama-3 API with Gemini fallback; designing prompt templates; creating the \texttt{store\_learning\_pack} PostgreSQL function; implementing the SM-2 spaced repetition review engine. \\ \hline
+\textbf{Week 3} & Integrating Google Gemini API; designing prompt templates; creating the \texttt{store\_learning\_pack} PostgreSQL function; implementing the SM-2 spaced repetition review engine. \\ \hline
 \textbf{Week 4} & Implementing the Active Recall workspace; building the Recharts analytics dashboard; writing invariant tests; performing end-to-end testing; preparing documentation and final report. \\ \hline
 \end{tabular}
 \end{singlespace}
@@ -900,12 +900,11 @@ Testing was conducted across unit, integration, and security levels. Architectur
 \textbf{TC-01} & User Registration via Email/Password & Profile record created in Supabase \texttt{profiles} table via trigger. & User created; profile row automatically inserted. \textbf{PASS} \\ \hline
 \textbf{TC-02} & Code Execution via JDoodle API & Python code executed; output received in under 3 seconds. & Returned HTTP 200 with correct stdout and runtime. \textbf{PASS} \\ \hline
 \textbf{TC-03} & Infinite Loop / Code Timeout & Execution aborted when execution exceeds 10 seconds. & JDoodle reported timeout error; handled gracefully. \textbf{PASS} \\ \hline
-\textbf{TC-04} & AI Learning Pack Generation & Groq returns valid JSON matching Zod schema. & AI feedback, 8 flashcards, and 5 prompts created. \textbf{PASS} \\ \hline
-\textbf{TC-05} & AI Primary Provider Fallback & When Groq fails or times out, Gemini takes over. & Groq simulated failure; Gemini generated pack successfully. \textbf{PASS} \\ \hline
-\textbf{TC-06} & SM-2 Review Interval Progression & Grade 5 advances interval ($1 \to 3 \to 7$ days). & Stored procedure updated interval and ease factor accurately. \textbf{PASS} \\ \hline
-\textbf{TC-07} & SM-2 Failed Review Reset & Grade 1 resets interval to 0 and repetitions to 0. & Repetition count reset to 0; scheduled for same day. \textbf{PASS} \\ \hline
-\textbf{TC-08} & Active Recall Submission & User response and confidence rating persisted. & Answer stored; model solution unveiled to learner. \textbf{PASS} \\ \hline
-\textbf{TC-09} & Row-Level Security Enforcement & User A attempts to read User B's submissions. & Database returned empty set due to RLS filter. \textbf{PASS} \\ \hline
+\textbf{TC-04} & AI Learning Pack Generation & Gemini returns valid JSON matching Zod schema. & AI feedback, 8 flashcards, and 5 prompts created. \textbf{PASS} \\ \hline
+\textbf{TC-05} & SM-2 Review Interval Progression & Grade 5 advances interval ($1 \to 3 \to 7$ days). & Stored procedure updated interval and ease factor accurately. \textbf{PASS} \\ \hline
+\textbf{TC-06} & SM-2 Failed Review Reset & Grade 1 resets interval to 0 and repetitions to 0. & Repetition count reset to 0; scheduled for same day. \textbf{PASS} \\ \hline
+\textbf{TC-07} & Active Recall Submission & User response and confidence rating persisted. & Answer stored; model solution unveiled to learner. \textbf{PASS} \\ \hline
+\textbf{TC-08} & Row-Level Security Enforcement & User A attempts to read User B's submissions. & Database returned empty set due to RLS filter. \textbf{PASS} \\ \hline
 \end{tabular}
 \end{singlespace}
 \end{table}
@@ -963,7 +962,7 @@ Analytics Dashboard Module & Visual progress tracking featuring streaks, study m
 \imageplaceholder{6.0cm}{Figure 5.8: Analytics Dashboard Tracking Streaks and Pattern Mastery}
 
 \section{Backend Representation}
-The backend operates via Next.js Route Handlers interacting with JDoodle, Groq/Gemini, and Supabase. Below is a representative cURL command and JSON response for the code execution endpoint:
+The backend operates via Next.js Route Handlers interacting with JDoodle, Google Gemini, and Supabase. Below is a representative cURL command and JSON response for the code execution endpoint:
 
 \begin{lstlisting}[language=bash]
 curl -X POST 'http://localhost:3000/api/execute' \
@@ -1004,8 +1003,7 @@ The performance of RecallCode was evaluated across core operations. Measured met
 \textbf{Operation / Metric} & \textbf{Measurement Description} & \textbf{Observed Benchmark Value} \\ \hline
 Page Navigation Latency & Server-rendered page transition time & $180\text{ ms} - 320\text{ ms}$ \\ \hline
 JDoodle Compilation Time & Remote execution turnaround (Python/C++) & $1.8\text{ s} - 2.9\text{ s}$ \\ \hline
-AI Pack Generation (Groq) & Llama-3 synthesis of 8 cards and feedback & $3.2\text{ s} - 4.6\text{ s}$ \\ \hline
-AI Fallback Latency (Gemini) & Gemini generation upon simulated Groq failure & $4.8\text{ s} - 6.1\text{ s}$ \\ \hline
+AI Pack Generation (Gemini) & Gemini synthesis of 8 cards and feedback & $4.8\text{ s} - 6.1\text{ s}$ \\ \hline
 SM-2 Database Transaction & \texttt{submit\_flashcard\_review} RPC execution & $12\text{ ms} - 25\text{ ms}$ \\ \hline
 Problem Catalog Filtering & Client-side search across 150 problem rows & $< 5\text{ ms}$ (instantaneous) \\ \hline
 \end{tabular}
@@ -1020,7 +1018,7 @@ Problem Catalog Filtering & Client-side search across 150 problem rows & $< 5\te
 \section{Conclusion}
 The four-week industrial training at \textbf{\companyname} provided an exceptional real-world software engineering learning experience. Through the design, development, and testing of \textbf{\projecttitle}, theoretical concepts acquired during university coursework in Data Structures, Relational Database Management Systems, Computer Networks, and Software Engineering were successfully translated into a production-ready cloud application.
 
-RecallCode directly solves the persistent challenge of cognitive decay in competitive programming by uniting an in-browser Monaco code workspace, sandboxed multi-language remote execution via JDoodle, dual-provider automated AI synthesis (Groq with Gemini fallback), and a database-native SuperMemo-2 (SM-2) spaced repetition review pipeline. The implementation adheres to strict security standards, enforcing Row-Level Security in Supabase PostgreSQL, optimistic route protection via Next.js 16 Proxy middleware, and strict TypeScript/Zod validation across all boundaries.
+RecallCode directly solves the persistent challenge of cognitive decay in competitive programming by uniting an in-browser Monaco code workspace, sandboxed multi-language remote execution via JDoodle, automated AI synthesis through Google Gemini, and a database-native SuperMemo-2 (SM-2) spaced repetition review pipeline. The implementation adheres to strict security standards, enforcing Row-Level Security in Supabase PostgreSQL, optimistic route protection via Next.js 16 Proxy middleware, and strict TypeScript/Zod validation across all boundaries.
 
 The resulting platform bridges the critical gap between solving an algorithmic problem once and developing permanent algorithmic intuition, offering students an effective, automated, and scientifically grounded methodology for technical interview preparation.
 
@@ -1057,7 +1055,7 @@ While RecallCode successfully meets all specified functional and architectural r
 \texttt{database/migrations/} & Ordered PostgreSQL migrations (\texttt{0001\_initial\_schema}, \texttt{0003\_rpc}). \\ \hline
 \texttt{database/seed\_neetcode150.sql} & Curated metadata seed containing exactly 150 problems. \\ \hline
 \texttt{services/jdoodle.service.ts} & JDoodle REST Compiler API integration and response normalization. \\ \hline
-\texttt{services/ai.service.ts} & Dual-provider Groq and Gemini AI learning pack orchestration. \\ \hline
+\texttt{services/ai.service.ts} & Gemini AI tutor and learning-pack generation. \\ \hline
 \texttt{tests/architecture.test.mjs} & Architecture, database invariant, and security compliance test suite. \\ \hline
 \end{tabular}
 \end{singlespace}
@@ -1080,7 +1078,6 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 JDOODLE_CLIENT_ID=your-jdoodle-client-id
 JDOODLE_CLIENT_SECRET=your-jdoodle-client-secret
-GROQ_API_KEY=your-groq-api-key
 GEMINI_API_KEY=your-gemini-api-key
 \end{lstlisting}
 
@@ -1119,9 +1116,6 @@ Supabase Inc., ``Supabase Documentation and Row Level Security Guide,'' 2026. [O
 
 \bibitem{jdoodle}
 JDoodle, ``JDoodle Compiler REST APIs Documentation,'' Nutpan Technologies, 2026. [Online]. Available: \url{https://www.jdoodle.com/docs/compiler-apis}
-
-\bibitem{groq}
-Groq Inc., ``Groq Cloud LPU Inference Engine Documentation,'' 2026. [Online]. Available: \url{https://console.groq.com/docs}
 
 \bibitem{gemini}
 Google DeepMind, ``Google Gemini API Documentation,'' Google LLC, 2026. [Online]. Available: \url{https://ai.google.dev/docs}

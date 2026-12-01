@@ -30,9 +30,11 @@ export type LearningPack = z.infer<typeof learningPackSchema>;
 
 export interface AIResult<T> {
   data: T;
-  provider: "mistral";
+  provider: "gemini";
   model: string;
 }
+
+const GEMINI_MODEL = "gemini-2.5-flash";
 
 function parseJsonObject(text: string) {
   const cleaned = text
@@ -47,51 +49,59 @@ function parseJsonObject(text: string) {
   return JSON.parse(cleaned.slice(first, last + 1)) as unknown;
 }
 
-async function callMistral(
+async function callGemini(
   system: string,
   prompt: string,
   jsonMode: boolean,
 ) {
-  const apiKey = process.env.MISTRAL_API_KEY;
-  if (!apiKey) throw new Error("MISTRAL_API_KEY is not configured.");
-  const model = process.env.MISTRAL_MODEL ?? "mistral-small-latest";
-  const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      authorization: `Bearer ${apiKey}`,
-      "content-type": "application/json",
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) throw new Error("GEMINI_API_KEY is not configured.");
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
+    {
+      method: "POST",
+      headers: {
+        "x-goog-api-key": apiKey,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature: 0.25,
+          ...(jsonMode ? { responseMimeType: "application/json" } : {}),
+        },
+      }),
+      signal: AbortSignal.timeout(30_000),
     },
-    body: JSON.stringify({
-      model,
-      temperature: 0.25,
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: prompt },
-      ],
-      ...(jsonMode ? { response_format: { type: "json_object" } } : {}),
-    }),
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!response.ok) {
-    throw new Error(`Mistral returned ${response.status}.`);
-  }
+  );
+  if (!response.ok) throw new Error(`Gemini returned ${response.status}.`);
   const value: unknown = await response.json();
   const content =
     value &&
     typeof value === "object" &&
-    "choices" in value &&
-    Array.isArray(value.choices) &&
-    value.choices[0] &&
-    typeof value.choices[0] === "object" &&
-    "message" in value.choices[0] &&
-    value.choices[0].message &&
-    typeof value.choices[0].message === "object" &&
-    "content" in value.choices[0].message &&
-    typeof value.choices[0].message.content === "string"
-      ? value.choices[0].message.content
+    "candidates" in value &&
+    Array.isArray(value.candidates) &&
+    value.candidates[0] &&
+    typeof value.candidates[0] === "object" &&
+    "content" in value.candidates[0] &&
+    value.candidates[0].content &&
+    typeof value.candidates[0].content === "object" &&
+    "parts" in value.candidates[0].content &&
+    Array.isArray(value.candidates[0].content.parts)
+      ? value.candidates[0].content.parts
+          .filter(
+            (part): part is { text: string } =>
+              !!part &&
+              typeof part === "object" &&
+              "text" in part &&
+              typeof part.text === "string",
+          )
+          .map((part) => part.text)
+          .join("")
       : null;
-  if (!content) throw new Error("Mistral returned an empty response.");
-  return { content, provider: "mistral" as const, model };
+  if (!content) throw new Error("Gemini returned an empty response.");
+  return { content, provider: "gemini" as const, model: GEMINI_MODEL };
 }
 
 export async function generateLearningPack(input: {
@@ -102,7 +112,7 @@ export async function generateLearningPack(input: {
   code: string;
   output: string;
 }): Promise<AIResult<LearningPack>> {
-  const result = await callMistral(
+  const result = await callGemini(
     LEARNING_PACK_SYSTEM_PROMPT,
     buildLearningPackPrompt(input),
     true,
@@ -128,7 +138,7 @@ Student code:
 ${input.code}
 
 Student question: ${input.question}`;
-  const result = await callMistral(TUTOR_SYSTEM_PROMPT, prompt, false);
+  const result = await callGemini(TUTOR_SYSTEM_PROMPT, prompt, false);
   return {
     data: result.content.trim(),
     provider: result.provider,

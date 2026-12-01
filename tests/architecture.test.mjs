@@ -27,19 +27,22 @@ test("authentication uses only official Supabase packages", async () => {
   }
 });
 
-test("all AI requests use Mistral without legacy provider configuration", async () => {
+test("all AI requests use Gemini without other AI provider configuration", async () => {
   const service = await read("services/ai.service.ts");
   const environment = await read(".env.example");
   const environmentDocs = await read("ENVIRONMENT.md");
-  assert.match(service, /https:\/\/api\.mistral\.ai\/v1\/chat\/completions/);
-  assert.match(service, /MISTRAL_API_KEY/);
-  assert.match(service, /MISTRAL_MODEL/);
-  assert.match(service, /provider: "mistral"/);
-  assert.match(environment, /MISTRAL_API_KEY=/);
-  assert.match(environmentDocs, /All AI requests are sent to Mistral/);
+  assert.match(service, /generativelanguage\.googleapis\.com\/v1beta\/models/);
+  assert.match(service, /:generateContent/);
+  assert.match(service, /GEMINI_API_KEY/);
+  assert.match(service, /"x-goog-api-key"/);
+  assert.match(service, /gemini-2\.5-flash/);
+  assert.match(service, /responseMimeType: "application\/json"/);
+  assert.match(service, /provider: "gemini"/);
+  assert.match(environment, /GEMINI_API_KEY=/);
+  assert.match(environmentDocs, /All AI requests are sent to Google Gemini/);
   assert.doesNotMatch(
     `${service}\n${environment}\n${environmentDocs}`,
-    /groq|gemini/i,
+    /mistral|groq/i,
   );
 });
 

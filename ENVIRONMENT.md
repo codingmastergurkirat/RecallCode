@@ -7,14 +7,14 @@ Copy `.env.example` to `.env.local`. Never commit `.env.local`.
 | `NEXT_PUBLIC_SUPABASE_URL` | Yes | Browser/server | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes | Browser/server | Supabase publishable key |
 | `NEXT_PUBLIC_APP_URL` | Yes in production | Browser/server | Canonical app URL |
-| `MISTRAL_API_KEY` | Yes for AI features | Server only | Mistral API key |
-| `MISTRAL_MODEL` | No | Server only | Defaults to `mistral-small-latest` |
+| `GEMINI_API_KEY` | Yes for AI features | Server only | Google Gemini API key |
 | `JDOODLE_CLIENT_ID` | Yes for execution | Server only | JDoodle Compiler API client ID |
 | `JDOODLE_CLIENT_SECRET` | Yes for execution | Server only | JDoodle Compiler API secret |
 | `JDOODLE_REQUEST_TIMEOUT_MS` | No | Server only | RecallCode request timeout; defaults to `120000` (2 minutes) |
 
-`MISTRAL_API_KEY` is required for tutor and automatic learning-pack features.
-All AI requests are sent to Mistral.
+`GEMINI_API_KEY` is required for tutor and automatic learning-pack features.
+All AI requests are sent to Google Gemini using the fixed `gemini-2.5-flash`
+model.
 
 Only variables prefixed with `NEXT_PUBLIC_` are included in browser bundles.
 Never add AI keys, JDoodle credentials, or a Supabase service-role key to a public

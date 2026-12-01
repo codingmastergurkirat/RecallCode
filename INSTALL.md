@@ -5,7 +5,7 @@
 - Node.js 22.13 or newer
 - npm 10 or newer
 - A Supabase project
-- A Mistral API key for learning-pack and tutor features
+- A Google Gemini API key for learning-pack and tutor features
 - A JDoodle account with Compiler API credentials
 
 ## Install
@@ -41,8 +41,8 @@ npm run build
 
 The app intentionally fails authentication actions with a clear configuration
 message if the Supabase public variables are missing. AI submissions remain
-stored if execution succeeds but Mistral is unavailable; the UI reports why
-the learning pack was not created.
+stored if execution succeeds but Gemini is unavailable; the UI reports why the
+learning pack was not created.
 
 ## Recommended local order
 

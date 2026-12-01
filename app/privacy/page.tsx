@@ -34,7 +34,7 @@ export default function PrivacyPage() {
           <h2>Service providers</h2>
           <p>
             Code may be sent to JDoodle for execution. Submitted code may be sent
-            to Mistral AI to generate learning materials when configured.
+            to Google Gemini to generate learning materials when configured.
           </p>
         </section>
       </main>
