@@ -113,6 +113,15 @@ test("hackathon email uses only Supabase Auth's built-in sender", async () => {
   assert.match(authForm, /email_address_not_authorized/);
 });
 
+test("email/password signup activates the session and opens the dashboard", async () => {
+  const setup = await read("SUPABASE_SETUP.md");
+  const authForm = await read("components/auth/auth-form.tsx");
+  assert.match(setup, /Disable \*\*Confirm email\*\*/);
+  assert.match(authForm, /if \(data\.session\) \{\s*window\.location\.assign\("\/dashboard"\)/);
+  assert.match(authForm, /Disable Confirm email in Authentication settings/);
+  assert.doesNotMatch(authForm, /Check your inbox to verify your email/);
+});
+
 test("the production build uses webpack for Vercel font compilation", async () => {
   const packageJson = JSON.parse(await read("package.json"));
   assert.equal(packageJson.scripts.build, "next build --webpack");

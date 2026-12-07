@@ -108,8 +108,8 @@ export function AuthForm({
           window.location.assign("/dashboard");
         } else {
           setMessage({
-            type: "success",
-            text: "Check your inbox to verify your email.",
+            type: "error",
+            text: "Supabase did not start a session. Disable Confirm email in Authentication settings to allow immediate sign-in.",
           });
         }
       }
