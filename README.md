@@ -24,7 +24,7 @@ No Clerk, NextAuth, Auth.js, Firebase, Prisma, MongoDB, or OpenAI API is used.
 
 - Email/password sign-up and sign-in
 - Google OAuth through Supabase Auth
-- Email verification, password reset, sign-out, persistent sessions
+- Immediate account access, password reset, sign-out, persistent sessions
 - Next.js 16 Proxy protection plus server-side identity checks and Supabase RLS
 - Automatic profile row creation through an `auth.users` trigger
 - Analytics dashboard, streaks, activity, weak patterns, and mastery

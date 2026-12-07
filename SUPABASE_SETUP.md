@@ -37,29 +37,26 @@ In **Authentication → Providers → Email**:
 
 1. Enable the Email provider.
 2. Enable email/password sign-ups.
-3. Keep **Confirm email** enabled.
+3. Disable **Confirm email** so new users get a session immediately and are
+   redirected to `/dashboard` after signup.
 4. Leave custom SMTP disabled.
 
 No code or `.env.local` value is required to select the built-in sender.
-`supabase.auth.signUp()` and `supabase.auth.resetPasswordForEmail()` already
-request the email directly from Supabase Auth.
+Supabase Auth sends password-recovery emails when users request them. With
+email confirmation disabled, signup does not send a verification email and
+new users can sign in without proving ownership of their email address.
 
-### 4.1 Use the default email templates
+### 4.1 Use the default password-recovery template
 
-Leave **Authentication → Email Templates → Confirm signup** on the default
+Leave **Authentication → Email Templates → Reset Password** on the default
 confirmation link:
 
 ```text
 {{ .ConfirmationURL }}
 ```
 
-The application supplies `/auth/callback?next=/dashboard` as the sign-up
-redirect. Supabase verifies the built-in link and returns a PKCE code to that
-route, where RecallCode exchanges it for a session.
-
-Leave the password-recovery template on its default `{{ .ConfirmationURL }}`
-link as well. RecallCode supplies
-`/auth/callback?next=/reset-password` as its recovery redirect.
+RecallCode supplies `/auth/callback?next=/reset-password` as the recovery
+redirect.
 
 ### 4.2 Built-in sender limits
 
@@ -72,19 +69,19 @@ Supabase's built-in sender is for demos and testing:
 
 Add only your own hackathon testing addresses in **Organization Settings →
 Team**. Do not add unknown judges to the organization just to authorize email.
-Judges should use **Continue with Google**, which still authenticates entirely
-through Supabase Auth and does not use the built-in email quota.
 
-RecallCode displays a clear message directing users to Google when the built-in
-sender rejects an unapproved address or reaches its email limit.
+These limits apply to password-recovery emails. Email/password signup does not
+send email when confirmation is disabled.
 
 ### 4.3 Test the complete flow
 
-1. Sign up using an email address belonging to the Supabase organization.
-2. Open the default Supabase confirmation message.
-3. Confirm the browser reaches `/auth/callback` and then `/dashboard`.
-4. Request a password reset using the same approved address.
-5. Check **Supabase Dashboard → Logs → Auth** if delivery fails.
+1. Sign up with an email address and confirm the browser redirects directly to
+   `/dashboard`.
+2. Sign out and sign back in with the same email and password.
+3. Request a password reset using an email address belonging to the Supabase
+   organization.
+4. Check **Supabase Dashboard → Logs → Auth** if password-reset email delivery
+   fails.
 
 ## 5. Google OAuth
 
